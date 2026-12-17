@@ -1,0 +1,19 @@
+@keyframes up{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes sheet{from{opacity:0;transform:translateY(60px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes hop{40%{transform:translateY(-5px) scale(1.15)}}
+@keyframes shine{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+main section>*, section[id^=tab]>*{animation:up .45s cubic-bezier(.2,.8,.2,1) backwards}
+section[id^=tab]>*:nth-child(2){animation-delay:.06s}section[id^=tab]>*:nth-child(3){animation-delay:.12s}section[id^=tab]>*:nth-child(4){animation-delay:.18s}section[id^=tab]>*:nth-child(n+5){animation-delay:.24s}
+[id$=Modal]:not(.hidden){animation:fade .2s}
+[id$=Modal]:not(.hidden):not(#alarmRingModal)>div{animation:sheet .38s cubic-bezier(.2,.9,.3,1.15)}
+.nav-item-btn{transition:background .25s,color .25s,transform .15s}.nav-item-btn:active{transform:scale(.9)}.nav-item-btn.active svg{animation:hop .45s}
+.prime-hero{background-size:220% 220%!important;animation:shine 9s ease infinite,up .5s backwards!important}
+[style*="width"]{transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.set-head{display:flex;align-items:center;gap:10px;cursor:pointer;margin:0!important}
+.set-ico{display:flex;width:34px;height:34px;flex:none;align-items:center;justify-content:center;border-radius:12px;background:color-mix(in srgb,var(--accent-primary) 15%,transparent);color:var(--accent-primary)}
+.set-arrow{margin-left:auto;transition:transform .3s}.set-open .set-arrow{transform:rotate(90deg)}
+.set-card:not(.set-open)>:not(.set-head){display:none!important}
+.set-open>:not(.set-head){animation:up .3s backwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#tabHome,#tabLedger,#tabSavings,#tabTasks,#tabNotes{padding-bottom:190px}
